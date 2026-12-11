@@ -8,7 +8,8 @@
   новым именем или новым ?v=), демо с audio.ekaterina-donnat.com/promo.
   События в наш дашборд: son_pageview, son_preview_play, son_cta_click,
   son_trial_jump (строка «Сначала попробовать» под кнопкой оплаты),
-  son_trial_top (кнопка «Первая ночь бесплатно» на первом экране);
+  son_trial_top (кнопка «Первая ночь бесплатно» на первом экране),
+  son_trial_bottom (та же кнопка в конце страницы, с 12.12);
   son_trial_signup пишет сама функция son-trial.
   Форма пробной ночи включается флагом TRIAL_ON (включена 26.11, реклама
   уже обещала первую ночь бесплатно). С false форму видно только с ?trial=preview.
@@ -24,6 +25,11 @@
   Фон всех секций #151933, как на главной; #0f1123 по канону только футер
   (с 26.11, до этого секции чередовались). Разделитель: золотая линия сверху.
   Все цитаты сверены с расшифровкой, слова Кати не тронуты.
+  С 12.12 холодный заход видит только бесплатную ночь: цены и кнопки оплаты
+  нет (люди боялись, что после «Попробовать» спишут деньги). Цену и оплату
+  видят вернувшиеся из писем и плеера (from=son_mail_*, son_player), заход
+  с ?buy=1 и устройство, где уже брали пробную ночь (localStorage
+  donna_son_trial). Класс is-trialfirst ставит скрипт последним.
 -->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,200;0,300;1,300&family=Outfit:wght@300;400&display=swap');
@@ -334,6 +340,21 @@
   .donna-son-try-cta:hover { background: transparent; }
 }
 .donna-son-try-cta:focus-visible { outline: 2px solid #d4af37; outline-offset: 3px; }
+/* Холодный заход (12.12): без цены и оплаты, только бесплатная ночь.
+   is-trialfirst на корне ставит скрипт; без него страница как раньше. */
+.donna-son .donna-son-only-trial { display: none; }
+.donna-son.is-trialfirst .donna-son-only-trial { display: block; }
+.donna-son.is-trialfirst .donna-son-buy,
+.donna-son.is-trialfirst .donna-son-only-buy { display: none; }
+.donna-son-try-note {
+  margin: 10px 0 0;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(248, 250, 252, 0.6);
+}
+.donna-son-try-final { margin: 28px 0 0; text-align: center; }
 
 /* Пробная ночь. Скрыта, пока скрипт не поставит is-on: без скрипта
    форма всё равно не отправится. Флаг TRIAL_ON в скрипте. */
@@ -590,6 +611,7 @@
   .donna-son-trial-form { flex-direction: column; }
   .donna-son-trial-btn { margin: 12px 0 0; }
   .donna-son-try-cta, .donna-son-try-cta:link, .donna-son-try-cta:visited { display: flex; width: 100%; }
+  .donna-son-try-top .donna-son-try-note { text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .donna-son-cta, .donna-son-next, .donna-son-faq-icon, .donna-son-demo-btn,
@@ -605,7 +627,7 @@
       <div class="donna-son-eyebrow">Практика на ночь</div>
       <h1 class="donna-son-h1">Фонарщик<span class="donna-son-sr">. </span><span class="donna-son-h1-sub">Самогипноз, который гасит мысли</span></h1>
       <p class="donna-son-meta">40 минут · объёмный звук</p>
-      <p class="donna-son-try donna-son-try-top"><a class="donna-son-try-cta" href="#donna-son-trial" data-ev="son_trial_top"><span class="donna-son-trial-btn-text">Первая ночь бесплатно</span></a></p>
+      <p class="donna-son-try donna-son-try-top"><a class="donna-son-try-cta" href="#donna-son-trial" data-ev="son_trial_top"><span class="donna-son-trial-btn-text">Первая ночь бесплатно</span></a><span class="donna-son-try-note donna-son-only-trial">Без оплаты и без карты</span></p>
 
       <div class="donna-son-cover">
         <img class="donna-son-cover-img" src="https://app.ekaterina-donnat.com/assets/son_cover.jpg?v=2" width="941" height="575"
@@ -650,7 +672,7 @@
 
       <div class="donna-son-trial" id="donna-son-trial">
         <div class="donna-son-eyebrow">Первая ночь бесплатно</div>
-        <p class="donna-son-text">Двадцать минут, начало «Фонарщика», на одну ночь. Ссылка придёт на почту сразу, а утром я напишу и спрошу, как прошла ночь.</p>
+        <p class="donna-son-text">Двадцать минут, начало «Фонарщика», на одну ночь. Нужна только почта: ссылка придёт туда сразу, а утром я напишу и спрошу, как прошла ночь.</p>
         <form class="donna-son-trial-form" id="donna-son-trial-form" novalidate>
           <label class="donna-son-sr" for="donna-son-trial-email">Почта</label>
           <input class="donna-son-trial-input" id="donna-son-trial-email" type="email" name="email"
@@ -716,6 +738,12 @@
       <h2 class="donna-son-h2">Прежде чем лечь</h2>
       <div class="donna-son-faq">
         <div class="donna-son-faq-item" data-faq>
+          <button type="button" class="donna-son-faq-q" aria-expanded="false" aria-controls="donna-son-faq-0">
+            <span class="donna-son-faq-q-text">Первая ночь правда бесплатная?</span><span class="donna-son-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="donna-son-faq-a" id="donna-son-faq-0" hidden><p class="donna-son-text">Да. Хватит адреса почты, карту никто не спросит. Утром я спрошу, как прошла ночь, а полную версию можно взять потом, если захочется.</p></div>
+        </div>
+        <div class="donna-son-faq-item" data-faq>
           <button type="button" class="donna-son-faq-q" aria-expanded="false" aria-controls="donna-son-faq-1">
             <span class="donna-son-faq-q-text">Что, если я усну раньше конца?</span><span class="donna-son-faq-icon" aria-hidden="true">+</span>
           </button>
@@ -737,7 +765,7 @@
           <button type="button" class="donna-son-faq-q" aria-expanded="false" aria-controls="donna-son-faq-4">
             <span class="donna-son-faq-q-text">Как я получу практику?</span><span class="donna-son-faq-icon" aria-hidden="true">+</span>
           </button>
-          <div class="donna-son-faq-a" id="donna-son-faq-4" hidden><p class="donna-son-text">Сразу после оплаты на почту придёт ссылка. Практика открывается в браузере, ставить приложение не нужно.</p></div>
+          <div class="donna-son-faq-a" id="donna-son-faq-4" hidden><p class="donna-son-text donna-son-only-buy">Сразу после оплаты на почту придёт ссылка. Практика открывается в браузере, ставить приложение не нужно.</p><p class="donna-son-text donna-son-only-trial">Оставьте почту в форме выше, и ссылка на первую ночь придёт сразу. Практика открывается в браузере, ставить приложение не нужно.</p></div>
         </div>
         <div class="donna-son-faq-item" data-faq>
           <button type="button" class="donna-son-faq-q" aria-expanded="false" aria-controls="donna-son-faq-5">
@@ -775,10 +803,11 @@
         <p class="donna-son-try"><a class="donna-son-try-link" href="#donna-son-trial">Сначала попробовать: первая ночь бесплатно</a></p>
         <p class="donna-son-nolink">В макете оплаты ещё нет: ссылка появится, когда заведём продукт в Stripe.</p>
       </div>
+      <p class="donna-son-try donna-son-try-final donna-son-only-trial"><a class="donna-son-try-cta" href="#donna-son-trial" data-ev="son_trial_bottom"><span class="donna-son-trial-btn-text">Первая ночь бесплатно</span></a></p>
       <a class="donna-son-next" href="https://ekaterina-donnat.com/#pamyat-tela">
         <span class="donna-son-eyebrow">Если откликнется мой голос</span>
         <span class="donna-son-next-title">Память тела</span>
-        <span class="donna-son-next-text">Сессия самогипноза в объёмном звуке, около 27 минут, для вечера, когда никто не потревожит. 90 €.</span>
+        <span class="donna-son-next-text">Сессия самогипноза в объёмном звуке, около 27 минут, для вечера, когда никто не потревожит.</span>
         <span class="donna-son-next-more">Подробнее</span>
       </a>
     </div>
@@ -973,6 +1002,7 @@
           trialRelease();
           addClass(trial, 'is-sent');
           trialSay(MSG_DONE);
+          try { window.localStorage.setItem('donna_son_trial', '1'); } catch (err) {}
           try {
             if (typeof window.fbq === 'function') {
               window.fbq('track', 'Lead', { content_name: 'Fonarshchik trial' });
@@ -1054,5 +1084,19 @@
       }, false);
     })(items[k]);
   }
+
+  /* ---------- Холодный заход: только бесплатная ночь, без цены ----------
+     Цену и оплату видят вернувшиеся из писем и плеера, заход с ?buy=1
+     и устройство, где уже брали пробную ночь. */
+  try {
+    var fromTag = getParam('from') || '';
+    var returning = getParam('buy') === '1' || fromTag.indexOf('son_mail_') === 0 || fromTag === 'son_player';
+    if (!returning) {
+      try { returning = window.localStorage.getItem('donna_son_trial') === '1'; } catch (err) {}
+    }
+    var rootEl = document.getElementById('fonarshchik');
+    /* Класс, который прячет цену, ставится последним. */
+    if (rootEl && showTrial && !returning) { addClass(rootEl, 'is-trialfirst'); }
+  } catch (e) {}
 })();
 </script>
