@@ -30,6 +30,12 @@
   видят вернувшиеся из писем и плеера (from=son_mail_*, son_player), заход
   с ?buy=1 и устройство, где уже брали пробную ночь (localStorage
   donna_son_trial). Класс is-trialfirst ставит скрипт последним.
+  Первый экран с 12.12 продолжает рекламу, а не стоит отдельно: заголовком
+  ночная ситуация (начало ролика), название вторым планом, под кнопкой
+  Катя (портрет с главной, подпись как на сайте) и минута её голоса.
+  Причина: из шапки профиля до формы доходил каждый четвёртый, из рекламы
+  10 человек из 1484. Глубину меряют son_stay_15s, son_scroll_half,
+  son_form_seen (по одному разу на заход).
 -->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,200;0,300;1,300&family=Outfit:wght@300;400&display=swap');
@@ -54,25 +60,38 @@
   color: #d4af37;
   margin: 0 0 16px;
 }
-.donna-son-h1 {
+.donna-son-lead {
   font-family: 'Fraunces', serif;
   font-weight: 200;
-  font-size: clamp(32px, 9vw, 48px);
-  line-height: 1.2;
+  font-size: clamp(30px, 8.4vw, 46px);
+  line-height: 1.18;
   letter-spacing: -0.02em;
   color: rgba(248, 250, 252, 0.95);
-  margin: 0 0 10px;
+  margin: 0 0 18px;
+}
+/* Название с 12.12 идёт вторым планом, под заголовком-ситуацией.
+   Остаётся в h1: по нему страницу ищут. Заголовок-ситуация в div, не в p:
+   custom.css сайта красит p в Outfit с line-height 1.8 через !important,
+   а h1-h3 в основной цвет текста и вес 300. */
+.donna-son-h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(22px, 6vw, 28px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: rgba(248, 250, 252, 0.95);
+  margin: 0 0 24px;
 }
 /* Пояснение к названию (решение Кати, 23.11): одно «Фонарщик» не говорит,
    что речь о сне, и тянет за собой неспящего фонарщика из «Маленького принца». */
 .donna-son-h1-sub {
   display: block;
   font-weight: 300;
-  font-size: clamp(20px, 5.6vw, 26px);
-  line-height: 1.3;
+  font-size: clamp(17px, 4.6vw, 20px);
+  line-height: 1.35;
   letter-spacing: 0;
   color: rgba(248, 250, 252, 0.85);
-  margin-top: 8px;
+  margin-top: 4px;
 }
 .donna-son-meta {
   font-family: 'Outfit', sans-serif;
@@ -120,6 +139,44 @@
   margin: 0 0 18px;
 }
 .donna-son-text-muted { color: rgba(248, 250, 252, 0.6); font-size: 14px; line-height: 1.6; }
+
+/* Катя и минута её голоса: сразу под кнопкой первого экрана */
+.donna-son-voice { margin: 0 0 36px; }
+.donna-son-author { display: flex; align-items: center; margin: 0 0 14px; }
+.donna-son-author-img {
+  display: block;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: #0f1123;
+}
+.donna-son-author-body { min-width: 0; margin-left: 14px; }
+.donna-son-author-name {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: 19px;
+  line-height: 1.3;
+  color: rgba(248, 250, 252, 0.95);
+}
+.donna-son-author-role {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(248, 250, 252, 0.6);
+}
+.donna-son-voice-line {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+  color: rgba(248, 250, 252, 0.85);
+  margin: 0 0 16px;
+}
+.donna-son-voice .donna-son-demo { margin: 0; }
 
 /* Демо */
 .donna-son-demo {
@@ -355,6 +412,7 @@
   color: rgba(248, 250, 252, 0.6);
 }
 .donna-son-try-final { margin: 28px 0 0; text-align: center; }
+.donna-son-try-top { margin: 0 0 28px; }
 
 /* Пробная ночь. Скрыта, пока скрипт не поставит is-on: без скрипта
    форма всё равно не отправится. Флаг TRIAL_ON в скрипте. */
@@ -612,6 +670,11 @@
   .donna-son-trial-btn { margin: 12px 0 0; }
   .donna-son-try-cta, .donna-son-try-cta:link, .donna-son-try-cta:visited { display: flex; width: 100%; }
   .donna-son-try-top .donna-son-try-note { text-align: center; }
+  /* Окно cookie на телефоне закрывает низ экрана с 250-276px: кнопка
+     первого экрана должна оставаться над ним. */
+  .donna-son-hero { padding-top: 32px; }
+  .donna-son-lead { margin-bottom: 14px; }
+  .donna-son-h1 { margin-bottom: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .donna-son-cta, .donna-son-next, .donna-son-faq-icon, .donna-son-demo-btn,
@@ -625,9 +688,32 @@
   <section class="donna-son-hero">
     <div class="donna-son-inner">
       <div class="donna-son-eyebrow">Практика на ночь</div>
+      <div class="donna-son-lead">Три часа ночи, а мысли всё идут по кругу</div>
       <h1 class="donna-son-h1">Фонарщик<span class="donna-son-sr">. </span><span class="donna-son-h1-sub">Самогипноз, который гасит мысли</span></h1>
-      <p class="donna-son-meta">40 минут · объёмный звук</p>
       <p class="donna-son-try donna-son-try-top"><a class="donna-son-try-cta" href="#donna-son-trial" data-ev="son_trial_top"><span class="donna-son-trial-btn-text">Первая ночь бесплатно</span></a><span class="donna-son-try-note donna-son-only-trial">Без оплаты и без карты</span></p>
+
+      <div class="donna-son-voice">
+        <div class="donna-son-author">
+          <img class="donna-son-author-img" src="https://app.ekaterina-donnat.com/assets/ekaterina-portrait-v3.jpg" width="480" height="480" alt="Екатерина Донна">
+          <div class="donna-son-author-body">
+            <div class="donna-son-author-name">Екатерина Донна</div>
+            <div class="donna-son-author-role">психолог · гипнотерапевт, Женева</div>
+          </div>
+        </div>
+        <p class="donna-son-voice-line">Вы ложитесь, надеваете наушники и слушаете мой голос: он как будто движется вокруг Вас.</p>
+        <div class="donna-son-demo" id="donna-son-demo">
+          <button type="button" class="donna-son-demo-btn" id="donna-son-demo-btn" aria-label="Послушать начало практики">
+            <span class="donna-son-play" aria-hidden="true"></span>
+            <span class="donna-son-pause" aria-hidden="true"><span></span><span></span></span>
+          </button>
+          <div class="donna-son-demo-body">
+            <div class="donna-son-demo-title">Послушать начало</div>
+            <div class="donna-son-demo-sub" id="donna-son-demo-time">0:57 · лучше в наушниках</div>
+            <div class="donna-son-demo-bar"><div class="donna-son-demo-fill"></div></div>
+          </div>
+          <audio id="donna-son-demo-audio" preload="none" src="https://audio.ekaterina-donnat.com/promo/son_demo.mp3"></audio>
+        </div>
+      </div>
 
       <div class="donna-son-cover">
         <img class="donna-son-cover-img" src="https://app.ekaterina-donnat.com/assets/son_cover.jpg?v=2" width="941" height="575"
@@ -639,19 +725,6 @@
         <span class="donna-son-time-label">Из записи, 0:17</span>
       </blockquote>
       <p class="donna-son-text">Это сорок минут моего голоса и тёплого звука для вечера, когда свет уже выключен, а мысли всё ещё работают. Ничего не нужно делать правильно: уснуть на десятой минуте или дослушать до конца одинаково хорошо.</p>
-
-      <div class="donna-son-demo" id="donna-son-demo">
-        <button type="button" class="donna-son-demo-btn" id="donna-son-demo-btn" aria-label="Послушать начало практики">
-          <span class="donna-son-play" aria-hidden="true"></span>
-          <span class="donna-son-pause" aria-hidden="true"><span></span><span></span></span>
-        </button>
-        <div class="donna-son-demo-body">
-          <div class="donna-son-demo-title">Послушать начало</div>
-          <div class="donna-son-demo-sub" id="donna-son-demo-time">0:57 · лучше в наушниках</div>
-          <div class="donna-son-demo-bar"><div class="donna-son-demo-fill"></div></div>
-        </div>
-        <audio id="donna-son-demo-audio" preload="none" src="https://audio.ekaterina-donnat.com/promo/son_demo.mp3"></audio>
-      </div>
 
       <div class="donna-son-buy">
         <div class="donna-son-purchase">
@@ -1084,6 +1157,39 @@
       }, false);
     })(items[k]);
   }
+
+  /* ---------- Глубина: остался ли человек и дошёл ли до формы ----------
+     Каждое событие один раз на заход. Без них не отличить «не читали»
+     от «прочли и не записались». */
+  try {
+    var sent = {};
+    var once = function (name) { if (!sent[name]) { sent[name] = 1; track(name); } };
+    var shown = 0;
+    var stayTimer = setInterval(function () {
+      if (document.hidden !== true) { shown += 1; }
+      if (shown >= 15) { clearInterval(stayTimer); once('son_stay_15s'); }
+    }, 1000);
+    var pageEl = document.getElementById('fonarshchik');
+    var formEl = document.getElementById('donna-son-trial');
+    var depthWait = false;
+    var checkDepth = function () {
+      depthWait = false;
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      if (pageEl) {
+        var r = pageEl.getBoundingClientRect();
+        if (r.height > 0 && (vh - r.top) / r.height >= 0.5) { once('son_scroll_half'); }
+      }
+      if (formEl && formEl.offsetParent !== null) {
+        var f = formEl.getBoundingClientRect();
+        if (f.top < vh - 80 && f.bottom > 0) { once('son_form_seen'); }
+      }
+    };
+    window.addEventListener('scroll', function () {
+      if (depthWait) { return; }
+      depthWait = true;
+      setTimeout(checkDepth, 300);
+    }, false);
+  } catch (e) {}
 
   /* ---------- Холодный заход: только бесплатная ночь, без цены ----------
      Цену и оплату видят вернувшиеся из писем и плеера, заход с ?buy=1
