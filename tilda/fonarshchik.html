@@ -36,6 +36,9 @@
   Причина: из шапки профиля до формы доходил каждый четвёртый, из рекламы
   10 человек из 1484. Глубину меряют son_stay_15s, son_scroll_half,
   son_form_seen (по одному разу на заход).
+  Цена 60 € возвращена 12.12 и держится до конца новогодних праздников
+  (решение Дре): SALE_END 10.01.2027, 23:59 по Женеве, код NEWYEAR2027.
+  Чёрная пятница закончилась 5.12, с 6 по 12.12 страница показывала 90 €.
   Окно cookie (блок T972 на этой же странице) с 12.12 перекрашено и сжато
   стилями отсюда: см. комментарий в style. Решение Дре.
 -->
@@ -812,7 +815,7 @@
             <span class="donna-son-cta-text">Получить практику</span>
           </a>
         </div>
-        <p class="donna-son-sale-note">Цена Чёрной пятницы действует по 5 декабря.</p>
+        <p class="donna-son-sale-note">Праздничная цена действует по 10 января.</p>
         <p class="donna-son-note">Бессрочный доступ. Ссылка на практику придёт на почту сразу после оплаты.</p>
         <p class="donna-son-try"><a class="donna-son-try-link" href="#donna-son-trial">Сначала попробовать: первая ночь бесплатно</a></p>
         <p class="donna-son-nolink">В макете оплаты ещё нет: ссылка появится, когда заведём продукт в Stripe.</p>
@@ -946,7 +949,7 @@
             <span class="donna-son-cta-text">Получить практику</span>
           </a>
         </div>
-        <p class="donna-son-sale-note">Цена Чёрной пятницы действует по 5 декабря.</p>
+        <p class="donna-son-sale-note">Праздничная цена действует по 10 января.</p>
         <p class="donna-son-note">Бессрочный доступ. Ссылка придёт на почту сразу после оплаты.</p>
         <p class="donna-son-try"><a class="donna-son-try-link" href="#donna-son-trial">Сначала попробовать: первая ночь бесплатно</a></p>
         <p class="donna-son-nolink">В макете оплаты ещё нет: ссылка появится, когда заведём продукт в Stripe.</p>
@@ -968,12 +971,13 @@
   /* ---------- Настройки ---------- */
   var STRIPE_LINK = 'https://buy.stripe.com/bJe5kCbF59ukbG74eMasg0p';  // «Фонарщик», цена в Stripe 90 €, plink_1UcexdCQps4bJWCVZhEVy3sy
   var TRACK_ENDPOINT = 'https://app.ekaterina-donnat.com/.netlify/functions/track-demo';
-  /* Чёрная пятница: 60 € вместо 90 € по 5.12 23:59 по Женеве. Скидку
+  /* Праздничная цена: 60 € вместо 90 € по 10.01.2027 23:59 по Женеве
+     (до 5.12 это была Чёрная пятница с кодом BLACKFRIDAY2026). Скидку
      даёт промокод в Stripe (купон −30 € только на «Фонарщика», срок тот же),
      страница подставляет его в ссылку оплаты. После срока Stripe код
      не примет, а страница сама вернётся к 90 €. */
-  var SALE_END = Date.UTC(2026, 11, 5, 22, 59);
-  var SALE_CODE = 'BLACKFRIDAY2026';
+  var SALE_END = Date.UTC(2027, 0, 10, 22, 59);
+  var SALE_CODE = 'NEWYEAR2027';
   var onSale = new Date().getTime() < SALE_END;
   var PRICE_NOW = onSale ? 60 : 90;
 
