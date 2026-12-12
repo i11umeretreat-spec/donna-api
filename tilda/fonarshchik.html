@@ -36,6 +36,8 @@
   Причина: из шапки профиля до формы доходил каждый четвёртый, из рекламы
   10 человек из 1484. Глубину меряют son_stay_15s, son_scroll_half,
   son_form_seen (по одному разу на заход).
+  Окно cookie (блок T972 на этой же странице) с 12.12 перекрашено и сжато
+  стилями отсюда: см. комментарий в style. Решение Дре.
 -->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,200;0,300;1,300&family=Outfit:wght@300;400&display=swap');
@@ -655,6 +657,79 @@
   text-transform: uppercase;
   color: #d4af37;
 }
+
+/* Окно cookie (блок T972) на этой странице: компактное и в цветах сайта.
+   Штатное на телефоне занимало 381px из 667 и ставило три золотые кнопки
+   против одной нашей. Тексты и смысл кнопок не меняются, «Принять»
+   и «Отклонить» равны по виду. Правка живёт здесь, а не в блоке T972:
+   так она версионируется и касается только рекламной страницы. */
+#allrecords .t972 .t972__banner {
+  box-sizing: border-box;
+  padding: 14px 16px 4px;
+  background: #0f1123;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+#allrecords .t972 .t972__banner .t972__title { display: none; }
+#allrecords .t972 .t972__banner .t972__text {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.45 !important;
+  letter-spacing: 0 !important;
+  color: rgba(248, 250, 252, 0.85);
+  margin: 0 0 12px;
+  padding: 0;
+}
+#allrecords .t972 .t972__banner .t972__buttons { display: block; margin: 0; padding: 0; }
+#allrecords .t972 .t972__banner .t972__buttons-wrap { display: flex; margin: 0; }
+#allrecords .t972 .t972__banner .t972__buttons-wrap .t-btn {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0 !important;
+  height: 44px;
+  margin: 0;
+  padding: 0 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(248, 250, 252, 0.45) !important;
+  background-color: transparent !important;
+  color: rgba(248, 250, 252, 0.95) !important;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+}
+#allrecords .t972 .t972__banner .t972__buttons-wrap .t-btn + .t-btn { margin-left: 10px; }
+#allrecords .t972 .t972__banner .t972__settings-btn {
+  display: flex;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  background-color: transparent !important;
+  color: rgba(248, 250, 252, 0.6) !important;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  text-decoration: underline;
+}
+#allrecords .t972 .t972__banner .t972__buttons-wrap .t-btn:hover {
+  background-color: rgba(248, 250, 252, 0.08) !important;
+  border-color: rgba(248, 250, 252, 0.8) !important;
+}
+#allrecords .t972 .t972__banner .t972__settings-btn:hover {
+  background-color: transparent !important;
+  color: rgba(248, 250, 252, 0.95) !important;
+}
+@media (hover: none) {
+  #allrecords .t972 .t972__banner .t972__buttons-wrap .t-btn:hover {
+    background-color: transparent !important;
+    border-color: rgba(248, 250, 252, 0.45) !important;
+  }
+  #allrecords .t972 .t972__banner .t972__settings-btn:hover { color: rgba(248, 250, 252, 0.6) !important; }
+}
+#allrecords .t972 .t972__banner .t-btn:focus-visible { outline: 2px solid #d4af37; outline-offset: 2px; }
 
 @media (min-width: 720px) {
   .donna-son-hero { padding: 80px 24px 88px; }
